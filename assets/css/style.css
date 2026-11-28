@@ -1980,3 +1980,31 @@ body { font-family: var(--text); }
 }
 html.has-intro, html.has-intro body { overflow: hidden; }
 body.menu-open { overflow: hidden; }
+
+/* ===== v44: nitidez, abertura leve no celular, sem sobras laterais em nenhum navegador ===== */
+/* PC: o fundo segue o mouse, então precisa sobrar além da tela para nunca aparecer borda */
+.ambient { inset: -90px; }
+/* o selo do topo fica parado (em 0°) enquanto o selo da abertura voa até ele: pouso sem pulo */
+html.has-intro .brand__seal { animation-play-state: paused; }
+.brand__seal { image-rendering: auto; }
+/* navegadores sem suporte a overflow: clip (Safari antigo, navegadores de apps) */
+@supports not (overflow: clip) { html { overflow-x: hidden; } }
+@media (max-width: 920px) {
+  /* cada seção segura o que passa da borda: a página nunca fica mais larga que a tela */
+  main > section:not(.faq), .footer, .faq { overflow: hidden; }
+  .faq__head { position: static; }
+  /* abertura leve: sem desfoque de tela cheia, sem máscara, sem sombras animadas */
+  .intro__glow { filter: none; animation: none; width: 140vmax; height: 140vmax; margin: -70vmax 0 0 -70vmax;
+    background: radial-gradient(closest-side, rgba(217, 62, 48, .32), rgba(217, 62, 48, .12) 55%, rgba(217, 62, 48, 0)); }
+  .intro__bg--t { -webkit-mask-image: none; mask-image: none; }
+  .intro__grid, .intro__iris { display: none; }
+  .intro__ring circle { filter: none; }
+  .intro__seal img { box-shadow: 0 0 0 1px rgba(254, 230, 180, .25); }
+  .intro__orbit i { box-shadow: none; }
+  .intro__photo { box-shadow: none !important; }
+  /* topo mais respirado */
+  .hsoc { gap: 7px; }
+  .hsoc__a { box-shadow: none; }
+}
+/* seções fora da tela: animações CSS pausadas (economia de processamento) */
+.is-off, .is-off *, .is-off *::before, .is-off *::after { animation-play-state: paused !important; }

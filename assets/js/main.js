@@ -12,6 +12,15 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
+  // Desempenho: seções fora da tela pausam suas animações decorativas infinitas
+  // (sem isso o celular recalcula a página inteira a cada quadro, e tudo trava)
+  if ('IntersectionObserver' in window) {
+    var offIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('is-off', !e.isIntersecting); });
+    }, { rootMargin: '120px 0px' });
+    $$('main > section, .footer').forEach(function (s) { s.classList.add('is-off'); offIO.observe(s); });
+  }
+
   // Anos de experiência (nutricionista desde 2007)
   var years = new Date().getFullYear() - 2007;
   $$('[data-years]').forEach(function (el) { el.textContent = years; if (el.hasAttribute('data-count')) el.setAttribute('data-count', years); });
@@ -760,6 +769,16 @@
 
     // foto: uma única imagem revelada por máscara (só transform/clip, sem desfoque = fluido)
     gsap.set(photo, { clipPath: 'inset(100% 0% 0% 0% round 0px)', willChange: 'clip-path' });
+    // celular: em vez de clip-path (que redesenha a foto a cada quadro), a "janela" da foto sobe
+    // enquanto a imagem fica parada: só transform, feito pela placa de vídeo = sem travar
+    var pin = null;
+    if (mobile) {
+      pin = document.createElement('div');
+      pin.style.cssText = 'position:absolute;inset:0;overflow:hidden';
+      photo.insertBefore(pin, photoImg); pin.appendChild(photoImg);
+      gsap.set(photo, { clipPath: 'none', backgroundColor: 'transparent', yPercent: 100, willChange: 'transform', force3D: true });
+      gsap.set(pin, { yPercent: -100, willChange: 'transform', force3D: true });
+    }
     gsap.set(photoImg, { opacity: 1, scale: 1.22, yPercent: 6, willChange: 'transform', force3D: true });
     if (photoImg.decode) photoImg.decode().catch(function () {});
     gsap.set('.intro__wm', { clipPath: 'inset(0% 100% 0% 0%)' });
@@ -780,9 +799,9 @@
       .to('.intro__wm', { clipPath: 'inset(0% 0% 0% 0%)', duration: .7, ease: 'expo.inOut' }, 0.75)
       .fromTo('.intro__tag', { opacity: 0, letterSpacing: '.6em' }, { opacity: 1, letterSpacing: '.26em', duration: .9, ease: 'expo.out' }, 0.95)
       .to(brandEl, { x: tx, y: ty, scale: mobile ? 0.8 : 1, duration: 1, ease: 'expo.inOut' }, 1.35)
-      .to(photo, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.2, ease: 'power3.inOut' }, 1.4)
+      .to(mobile ? [photo, pin] : photo, mobile ? { yPercent: 0, duration: 1.2, ease: 'power3.inOut' } : { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.2, ease: 'power3.inOut' }, 1.4)
       .to(photoImg, { scale: 1, yPercent: 0, duration: 1.8, ease: 'power3.out' }, 1.4)
-      .set(photo, { boxShadow: '0 40px 80px -30px rgba(0,0,0,.55)', willChange: 'auto' }, 2.7)
+      .set(photo, mobile ? { willChange: 'auto' } : { boxShadow: '0 40px 80px -30px rgba(0,0,0,.55)', willChange: 'auto' }, 2.7)
       .set(photoImg, { willChange: 'auto' }, 3.3);
 
     // 3) (sem palavras: a abertura vai direto para a saída)
@@ -804,7 +823,7 @@
         gsap.to('.intro__ring', { opacity: 0, duration: .5 });
       }, tEnd + .1)
       .to('.intro__bg, .intro__fx', { opacity: 0, duration: 1.1, ease: 'power2.inOut' }, tEnd + .45)
-      .to(photo, { boxShadow: '0 40px 80px -40px rgba(67,21,15,.55)', duration: 1.1 }, tEnd + .45)
+      .to(photo, mobile ? { duration: 0 } : { boxShadow: '0 40px 80px -40px rgba(67,21,15,.55)', duration: 1.1 }, tEnd + .45)
       .add(heroIn, tEnd + .3)
       .add(finishIntro, tEnd + 1.8);
 
