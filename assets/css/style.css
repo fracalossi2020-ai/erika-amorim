@@ -2107,3 +2107,29 @@ html.has-intro .brand__seal { animation-play-state: paused; }
 /* resultado do quiz ocupa o lugar do card (a página não "pula") */
 .myths__end:not([hidden]) { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 308px; max-width: 600px; margin: 0 auto; padding: 26px; border-radius: 26px;
   background: rgba(0, 0, 0, .16); box-shadow: inset 0 0 0 1px rgba(248, 242, 235, .12); }
+
+/* ===== v47: card "Como funciona" limpo e nítido ===== */
+.quiz { background: #FFFCF8; border: 1px solid rgba(138, 45, 37, .09); backdrop-filter: none; -webkit-backdrop-filter: none;
+  box-shadow: 0 1px 2px rgba(67, 21, 15, .05), 0 24px 50px -30px rgba(67, 21, 15, .35); }
+.quiz::before, .quiz__mark { display: none; }
+.quiz__top { margin-bottom: 26px; }
+.quiz__bar { gap: 6px; }
+.quiz__bar i { height: 6px; background: rgba(138, 45, 37, .1); }
+.quiz__bar i.is-cur { animation: none; box-shadow: none; }
+.quiz__count { padding: 7px 12px; border-radius: 999px; background: rgba(138, 45, 37, .07); color: var(--wine); font: 700 12px/1 var(--sans); letter-spacing: .1em; min-width: 0; }
+.quiz__q { color: var(--wine-3); letter-spacing: -.01em; }
+.qopt { background: #fff; border: 1px solid rgba(138, 45, 37, .1); color: var(--wine-3); font-weight: 600; box-shadow: 0 1px 2px rgba(67, 21, 15, .04), 0 8px 18px -14px rgba(67, 21, 15, .35); }
+.qopt__ic { background-image: none !important; box-shadow: none !important; }
+.qopt__go { opacity: 1; background: rgba(138, 45, 37, .07); color: var(--wine); }
+.qopt.is-picked .qopt__go { background: var(--cream); }
+@media (max-width: 920px) {
+  .quiz { margin-inline: 0; padding: 22px 16px 18px; border-radius: 26px; }
+  .quiz__top { margin-bottom: 18px; gap: 10px; }
+  .quiz__q { font-size: 25px; line-height: 1.15; margin-bottom: 16px; }
+  .quiz__opts { gap: 10px; }
+  .qopt { padding: 11px 12px; gap: 12px; font-size: 15.5px; border-radius: 16px; min-height: 62px; }
+  .qopt__ic { width: 38px; height: 38px; border-radius: 12px; }
+  .qopt__ic .ic { width: 20px; height: 20px; }
+  .qopt__go { width: 28px; height: 28px; }
+}
+.quiz__back[disabled] { display: none; }
