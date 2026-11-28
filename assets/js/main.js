@@ -795,12 +795,12 @@
       .add(function () {
         // calcula o destino na hora (o cabeçalho já está no lugar)
         var a = seal.getBoundingClientRect(), d = hdrSeal.getBoundingClientRect();
-        gsap.set(hdrSeal, { opacity: 0 });
+        gsap.set(hdrSeal, { opacity: 0 }); gsap.to('.header', { opacity: 1, duration: .4 });
         gsap.to(seal, { x: '+=' + ((d.left + d.width / 2) - (a.left + a.width / 2)), y: '+=' + ((d.top + d.height / 2) - (a.top + a.height / 2)),
-          scale: d.width / a.width, rotate: 360, duration: 1.4, ease: EASE,
+          scale: d.width / a.width, rotate: 360, duration: mobile ? .8 : 1.1, ease: 'power3.inOut',
           onComplete: function () { gsap.set(hdrSeal, { opacity: 1 }); gsap.to(seal, { opacity: 0, duration: .2 }); } });
         gsap.to('.intro__ring', { opacity: 0, duration: .5 });
-      }, tEnd + .3)
+      }, tEnd + .1)
       .to('.intro__bg, .intro__fx', { opacity: 0, duration: 1.1, ease: 'power2.inOut' }, tEnd + .45)
       .to(photo, { boxShadow: '0 40px 80px -40px rgba(67,21,15,.55)', duration: 1.1 }, tEnd + .45)
       .add(heroIn, tEnd + .3)

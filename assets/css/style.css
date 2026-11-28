@@ -1948,3 +1948,20 @@ body { font-family: var(--text); }
   .pains__proof { flex-wrap: wrap; justify-content: center; text-align: center; }
 }
 .btn--ghost { background-color: #FCF8F3 !important; }
+
+/* ===== v41: celular mais limpo ===== */
+.hero__role { display: none; }
+@media (max-width: 920px) {
+  /* topo: só selo + nome; a especialidade vai para o hero, em letra legível */
+  .brand__tag { display: none !important; }
+  .brand { min-width: 0; flex: 1 1 auto; }
+  .brand__wm { width: 128px; }
+  .hsoc { margin-left: 0; flex: none; }
+  .hero__role { display: block; margin: 0 0 6px; font: 700 12.5px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--wine); text-align: center; }
+  /* sem botão flutuante (o WhatsApp já está no topo): nada cobre o texto */
+  .wa-float { display: none !important; }
+  /* menos ruído visual: folhas e manchas do fundo desligadas */
+  .ambient .foliage, .ambient .sunpatch, .cta__brand { display: none; }
+}
+@media (max-width: 360px) { .brand__wm { width: 108px; } .hsoc__a { width: 34px; height: 34px; } }
+@media (max-width: 400px) { .hero__role { font-size: 11px; letter-spacing: .08em; } }
