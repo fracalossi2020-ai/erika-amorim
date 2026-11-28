@@ -1935,3 +1935,16 @@ body { font-family: var(--text); }
 }
 /* abertura sem o contador de porcentagem */
 .intro__count { display: none !important; }
+/* ===== v40: ajustes de celular ===== */
+@media (max-width: 920px) {
+  /* barra do topo sempre visível no celular (nada passa por trás dela sem fundo) */
+  .header::before { opacity: 1; }
+  .menu-open .header::before { opacity: 0; }
+  /* final: bloco de atendimento centralizado, como o título */
+  .cta__copy { text-align: center; }
+  .cta__who { display: flex; flex-direction: column; align-items: center; text-align: center; border-left: 0; padding: 14px 0 0; margin: 4px auto 26px; max-width: 340px; position: relative; }
+  .cta__who::before { content: ""; width: 40px; height: 2px; border-radius: 2px; background: #F2C47F; position: absolute; top: 0; left: 50%; translate: -50% 0; }
+  .cta__who-tx { display: flex; flex-direction: column; align-items: center; }
+  .pains__proof { flex-wrap: wrap; justify-content: center; text-align: center; }
+}
+.btn--ghost { background-color: #FCF8F3 !important; }
