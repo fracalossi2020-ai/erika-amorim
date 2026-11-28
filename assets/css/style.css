@@ -1965,3 +1965,7 @@ body { font-family: var(--text); }
 }
 @media (max-width: 360px) { .brand__wm { width: 108px; } .hsoc__a { width: 34px; height: 34px; } }
 @media (max-width: 400px) { .hero__role { font-size: 11px; letter-spacing: .08em; } }
+/* o selo voa POR CIMA da foto até o topo */
+.intro__photo { z-index: 2; }
+.intro__brand { z-index: 4; pointer-events: none; }
+.intro__skip { z-index: 6; }
