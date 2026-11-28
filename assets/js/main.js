@@ -298,26 +298,43 @@
     window.addEventListener('load', function () { setX(posFor(cur)); });
   })();
 
-  /* ---------- Mito ou verdade: o público clica e o cartão se revela ---------- */
+  /* ---------- Mito ou verdade: um card só; responde, vê a explicação e passa para a próxima ---------- */
   (function myths() {
     var sec = $('#mito-ou-verdade');
     if (!sec) return;
-    var cards = $$('.myth', sec), ok = 0, done = 0;
+    var grid = $('.myths__grid', sec), cards = $$('.myth', sec), ok = 0, done = 0, at = 0;
     var txt = $('.myths__txt', sec), bar = $('.myths__bar i', sec);
     var end = $('.myths__end', sec), msg = $('.myths__msg', sec);
+    var anim = window.gsap && !reduced;
+    grid.classList.add('is-deck');
     function upd() {
-      txt.innerHTML = '<b>' + done + ' de ' + cards.length + '</b> respondidas' + (done ? ' · ' + ok + (ok === 1 ? ' acerto' : ' acertos') : '');
+      txt.innerHTML = done === cards.length ? '<b>' + ok + ' de ' + cards.length + '</b> acertos'
+        : 'Pergunta <b>' + (at + 1) + ' de ' + cards.length + '</b>' + (done ? ' · ' + ok + (ok === 1 ? ' acerto' : ' acertos') : '');
       bar.style.transform = 'scaleX(' + (done / cards.length) + ')';
-      if (done === cards.length) {
-        msg.textContent = ok === cards.length ? 'Gabaritou! Você está craque. 🎉' : ok >= cards.length / 2 ? 'Mandou bem! ' + ok + ' de ' + cards.length + ' certas.' : 'Muita informação confunde, né? É para isso que eu estou aqui.';
-        end.hidden = false;
-        if (window.gsap && !reduced) gsap.fromTo(end, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .7, ease: 'power3.out' });
-      }
     }
-    cards.forEach(function (c) {
+    function show(i, dir) {
+      cards.forEach(function (c, k) { c.classList.toggle('is-cur', k === i); });
+      at = i; upd();
+      if (anim) gsap.fromTo(cards[i], { x: (dir || 1) * 50, opacity: 0, rotate: (dir || 1) * 2 }, { x: 0, opacity: 1, rotate: 0, duration: .55, ease: 'power3.out', clearProps: 'transform,opacity' });
+    }
+    function finish() {
+      msg.textContent = ok === cards.length ? 'Gabaritou! Você está craque. 🎉' : ok >= cards.length / 2 ? 'Mandou bem! ' + ok + ' de ' + cards.length + ' certas.' : 'Muita informação confunde, né? É para isso que eu estou aqui.';
+      grid.hidden = true; end.hidden = false;
+      if (anim) gsap.fromTo(end, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .7, ease: 'power3.out' });
+    }
+    cards.forEach(function (c, idx) {
       var back = $('.myth__back', c), fb = $('.myth__fb', c);
+      var nx = document.createElement('button');
+      nx.type = 'button'; nx.className = 'myth__next';
+      nx.innerHTML = (idx === cards.length - 1 ? 'Ver meu resultado' : 'Próxima pergunta') + ' <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+      back.appendChild(nx);
+      nx.addEventListener('click', function () {
+        if (idx === cards.length - 1) { finish(); return; }
+        if (anim) gsap.to(c, { x: -60, opacity: 0, rotate: -3, duration: .3, ease: 'power2.in', onComplete: function () { show(idx + 1, 1); } });
+        else show(idx + 1, 1);
+      });
       $$('.myth__btn', c).forEach(function (b) {
-        b.addEventListener('click', function (e) {
+        b.addEventListener('click', function () {
           if (c.classList.contains('is-open')) return;
           var right = b.getAttribute('data-pick') === c.getAttribute('data-a');
           var r = c.getBoundingClientRect(), br = b.getBoundingClientRect();
@@ -327,19 +344,62 @@
           fb.textContent = right ? 'Você acertou!' : 'Quase! A resposta é:';
           c.classList.add('is-open', right ? 'is-right' : 'is-wrong', 'is-' + c.getAttribute('data-a'));
           done++; if (right) ok++; upd();
-          if (window.gsap && !reduced) {
+          if (anim) {
             gsap.fromTo($('.myth__stamp', c), { scale: 2.2, rotate: -18, opacity: 0 }, { scale: 1, rotate: -6, opacity: 1, duration: .6, delay: .35, ease: 'back.out(2.2)' });
+            gsap.fromTo(nx, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5, delay: .6, ease: 'power3.out' });
             if (!right) gsap.fromTo(c, { x: 0 }, { x: 8, duration: .07, repeat: 5, yoyo: true, ease: 'none', clearProps: 'x' });
-            else gsap.fromTo(c, { scale: 1 }, { scale: 1.03, duration: .18, yoyo: true, repeat: 1, ease: 'power2.out' });
           }
         });
       });
     });
     $('.myths__redo', sec).addEventListener('click', function () {
-      ok = 0; done = 0; end.hidden = true;
+      ok = 0; done = 0; at = 0; end.hidden = true; grid.hidden = false;
       cards.forEach(function (c) { c.className = 'myth'; $$('.myth__btn', c).forEach(function (b) { b.classList.remove('is-picked'); }); });
-      upd();
+      upd(); show(0, 1);
     });
+    upd(); cards[0].classList.add('is-cur');
+  })();
+
+  /* ---------- Da preocupação ao resultado: um card só que vai passando ---------- */
+  (function pains() {
+    var list = $('.pains');
+    if (!list) return;
+    var items = $$('.pain', list), tabsBox = $('.pains__tabs'), cnt = $('.pains__count b');
+    var anim = window.gsap && !reduced, cur = 0, timer = null, seen = false;
+    list.classList.add('is-deck');
+    var tabs = items.map(function (it, k) {
+      var t = document.createElement('button');
+      t.type = 'button'; t.className = 'pains__tab'; t.setAttribute('role', 'tab');
+      t.innerHTML = '<i>' + (k + 1) + '</i>' + it.getAttribute('data-label');
+      t.addEventListener('click', function () { go(k); });
+      tabsBox.appendChild(t); return t;
+    });
+    function go(k) {
+      k = (k + items.length) % items.length;
+      var dir = k >= cur ? 1 : -1;
+      items.forEach(function (it, i) { it.classList.toggle('is-cur', i === k); it.classList.remove('is-on'); });
+      tabs.forEach(function (t, i) { t.classList.toggle('is-on', i === k); t.setAttribute('aria-selected', i === k); });
+      var tb = tabs[k];
+      if (tabsBox.scrollWidth > tabsBox.clientWidth) tabsBox.scrollTo({ left: tb.offsetLeft - (tabsBox.clientWidth - tb.offsetWidth) / 2, behavior: 'smooth' });
+      cur = k; cnt.textContent = k + 1;
+      var it = items[k];
+      if (anim) gsap.fromTo(it, { x: dir * 40, opacity: 0 }, { x: 0, opacity: 1, duration: .45, ease: 'power3.out', clearProps: 'transform,opacity' });
+      // primeiro a dor aparece; logo depois ela é riscada, a seta se desenha e o resultado sobe
+      clearTimeout(timer);
+      timer = setTimeout(function () { it.classList.add('is-on'); }, anim ? 650 : 0);
+    }
+    $('.pains__next').addEventListener('click', function () { go(cur + 1); });
+    $('.pains__prev').addEventListener('click', function () { go(cur - 1); });
+    // arrastar para o lado no celular
+    var sx = null;
+    list.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    list.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); sx = null; });
+    items.forEach(function (it, i) { it.classList.toggle('is-cur', i === 0); });
+    tabs[0].classList.add('is-on');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting && !seen) { seen = true; go(0); io.disconnect(); } }, { threshold: .5 });
+      io.observe(list);
+    } else go(0);
   })();
 
   /* ---------- CTA: balão "digitando…" vira mensagem ao aparecer ---------- */
@@ -892,9 +952,7 @@
     });
 
     // Diferenciais: os ícones se desenham um depois do outro
-    $$('.pain').forEach(function (p) {
-      ST.create({ trigger: p, start: 'top 84%', once: true, onEnter: function () { p.classList.add('is-on'); } });
-    });
+    // (as dores agora são um card só, controlado em pains())
 
     // Final: letras e folhas da logo se movem devagar com a rolagem
     var cbScroll = { trigger: '.cta', start: 'top bottom', end: 'bottom top', scrub: 1 };

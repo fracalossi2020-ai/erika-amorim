@@ -2031,3 +2031,79 @@ html.has-intro .brand__seal { animation-play-state: paused; }
   .reel__info { left: 8px; right: 8px; bottom: 9px; }
   .reel__name { font-size: 12.5px; line-height: 1.2; }
 }
+
+/* ===== v46: página mais enxuta + quiz e dores em card único ===== */
+/* --- espaços: menos vazio entre as seções --- */
+@media (min-width: 921px) {
+  main > .journeys { padding-bottom: 90px; }
+  main > .feature, main > .steps, main > .about, main > .diffs, main > .faq { padding-top: 96px; padding-bottom: 96px; }
+  main > .steps { padding-bottom: 40px; }
+  main > .myths { padding: 96px 0 90px; }
+  main > .voices { padding: 84px 0 90px; }
+  main > .testi { padding: 100px 0; }
+  main > .cta { padding: 100px 0 120px; }
+}
+@media (max-width: 920px) {
+  main > .journeys { padding-bottom: 40px; }
+  main > .feature, main > .steps, main > .about, main > .diffs, main > .faq, main > .myths, main > .voices, main > .testi { padding-top: 44px; padding-bottom: 44px; }
+  main > .steps { padding-bottom: 20px; }
+  main > .cta { padding: 48px 0 52px; }
+  .footer { padding-bottom: 28px; }
+  .hero { padding-bottom: 28px; }
+  .section-head { margin-bottom: 0; }
+}
+
+/* --- Mito ou verdade: um card só, com outros dois "empilhados" atrás --- */
+.myths__grid.is-deck { display: block; position: relative; max-width: 600px; margin: 0 auto; padding-bottom: 18px; }
+.myths__grid.is-deck::before, .myths__grid.is-deck::after { content: ""; position: absolute; left: 50%; bottom: 0; height: 60px; border-radius: 0 0 26px 26px; background: var(--cream); pointer-events: none; }
+.myths__grid.is-deck::before { width: 92%; margin-left: -46%; opacity: .5; bottom: 9px; }
+.myths__grid.is-deck::after { width: 84%; margin-left: -42%; opacity: .25; bottom: 0; }
+.myths__grid.is-deck .myth { display: none; position: relative; z-index: 1; min-height: 290px; }
+.myths__grid.is-deck .myth.is-cur { display: flex; }
+.myths__grid.is-deck .myth:not(.is-open):hover { translate: none; }
+.myths__grid.is-deck .myth__q { font-size: clamp(22px, 2.4vw, 28px); }
+.myths__grid[hidden] { display: none !important; }
+.myths__score { margin: 26px auto 22px; }
+.myth__back { justify-content: center; }
+.myth__next { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; padding: 13px 20px; border: 0; border-radius: 999px; background: #fff; color: var(--wine);
+  font: 700 15px/1 var(--sans); cursor: pointer; box-shadow: 0 14px 26px -14px rgba(0, 0, 0, .55); transition: transform .3s var(--ease); }
+.myth.is-verdade .myth__next { color: #2F6440; }
+.myth__next:hover { transform: translateX(4px); }
+.myth__next svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.myths__end { margin-top: 10px; }
+@media (max-width: 600px) {
+  .myths__grid.is-deck .myth { min-height: 300px; padding: 24px 20px 20px; }
+  .myth__back { padding: 22px 20px; }
+  .myth__back p { font-size: 15px; }
+  .myth__next { width: 100%; justify-content: center; }
+}
+
+/* --- Da preocupação ao resultado: um card só que vai passando --- */
+.pains__tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 30px auto 18px; max-width: 900px; }
+.pains__tab { appearance: none; display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px 9px 9px; border: 1px solid rgba(248, 242, 235, .22); border-radius: 999px; background: rgba(0, 0, 0, .12);
+  color: rgba(248, 242, 235, .85); font: 600 14px/1 var(--sans); cursor: pointer; white-space: nowrap; transition: background .3s, color .3s, border-color .3s; }
+.pains__tab i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(248, 242, 235, .14); font: 700 11.5px/1 var(--sans); font-style: normal; }
+.pains__tab.is-on { background: var(--cream); color: var(--wine); border-color: var(--cream); }
+.pains__tab.is-on i { background: var(--wine); color: var(--cream); }
+.pains.is-deck { margin-top: 0; display: block; max-width: 960px; padding: 26px; border-radius: 28px; background: rgba(0, 0, 0, .16); box-shadow: inset 0 0 0 1px rgba(248, 242, 235, .1); touch-action: pan-y; }
+.pains.is-deck .pain { display: none; }
+.pains.is-deck .pain.is-cur { display: grid; }
+.pains.is-deck .pain__dor { background: #6E211B; }
+.pains__ctl { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 18px auto 0; }
+.pains__arr { appearance: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(248, 242, 235, .3); background: transparent; color: var(--cream); cursor: pointer; }
+.pains__arr svg, .pains__next svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.pains__count { font: 600 14px/1 var(--sans); color: rgba(248, 242, 235, .75); min-width: 50px; text-align: center; }
+.pains__count b { color: var(--cream); }
+.pains__next { appearance: none; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border: 0; border-radius: 999px; background: var(--cream); color: var(--wine); font: 700 15px/1 var(--sans); cursor: pointer; transition: transform .3s var(--ease); }
+.pains__next:hover { transform: translateX(4px); }
+.pains-sec .pains__foot { margin-top: 30px; }
+@media (max-width: 920px) {
+  .pains__tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; margin: 22px -20px 14px; padding: 0 20px; scrollbar-width: none; }
+  .pains__tabs::-webkit-scrollbar { display: none; }
+  .pains.is-deck { padding: 14px; border-radius: 24px; }
+  .pains.is-deck .pain { min-height: 300px; align-content: start; }
+  .pains.is-deck .pain__arrow { height: 34px; }
+}
+/* resultado do quiz ocupa o lugar do card (a página não "pula") */
+.myths__end:not([hidden]) { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 308px; max-width: 600px; margin: 0 auto; padding: 26px; border-radius: 26px;
+  background: rgba(0, 0, 0, .16); box-shadow: inset 0 0 0 1px rgba(248, 242, 235, .12); }
