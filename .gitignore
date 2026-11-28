@@ -1,0 +1,7 @@
+# arquivos brutos (não fazem parte do site)
+*.pdf
+/*.mp4
+assets/img/WhatsApp Image *
+assets/img/*.jpeg
+Thumbs.db
+.DS_Store
