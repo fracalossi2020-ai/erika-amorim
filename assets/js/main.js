@@ -813,19 +813,22 @@
     var EASE = 'power4.inOut';
     tl.to('.intro__iw, .intro__wm, .intro__tag', { opacity: 0, y: -12, duration: .5, ease: 'power2.in', stagger: .05 }, tEnd)
       .to('.intro__count, .intro__skip, .intro__orbit', { opacity: 0, duration: .4 }, tEnd)
+      .add(function () { seal.classList.add('is-flying'); gsap.set(seal, { force3D: true }); }, tEnd - .15)
       .add(function () {
         // calcula o destino na hora (o cabeçalho já está no lugar)
         var a = seal.getBoundingClientRect(), d = hdrSeal.getBoundingClientRect();
         gsap.set(hdrSeal, { opacity: 0 }); gsap.to('.header', { opacity: 1, duration: .4 });
-        gsap.to(seal, { x: '+=' + ((d.left + d.width / 2) - (a.left + a.width / 2)), y: '+=' + ((d.top + d.height / 2) - (a.top + a.height / 2)),
-          scale: d.width / a.width, rotate: 360, duration: mobile ? .8 : 1.1, ease: 'power3.inOut',
+        // o grupo do selo pode estar reduzido (celular: 0.8); o deslocamento precisa ser dividido por essa escala
+        var ps = gsap.getProperty(brandEl, 'scaleX') || 1;
+        gsap.to(seal, { x: '+=' + ((d.left + d.width / 2) - (a.left + a.width / 2)) / ps, y: '+=' + ((d.top + d.height / 2) - (a.top + a.height / 2)) / ps,
+          scale: d.width / a.width, rotate: 360, duration: mobile ? .85 : 1.1, ease: mobile ? 'power2.inOut' : 'power3.inOut', force3D: true,
           onComplete: function () { gsap.set(hdrSeal, { opacity: 1 }); gsap.to(seal, { opacity: 0, duration: .2 }); } });
         gsap.to('.intro__ring', { opacity: 0, duration: .5 });
       }, tEnd + .1)
       .to('.intro__bg, .intro__fx', { opacity: 0, duration: 1.1, ease: 'power2.inOut' }, tEnd + .45)
       .to(photo, mobile ? { duration: 0 } : { boxShadow: '0 40px 80px -40px rgba(67,21,15,.55)', duration: 1.1 }, tEnd + .45)
-      .add(heroIn, tEnd + .3)
-      .add(finishIntro, tEnd + 1.8);
+      .add(heroIn, mobile ? tEnd + .9 : tEnd + .3)
+      .add(finishIntro, mobile ? tEnd + 2.1 : tEnd + 1.8);
 
     var skipped = false;
     $('.intro__skip', intro).addEventListener('click', function () {

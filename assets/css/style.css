@@ -2008,3 +2008,26 @@ html.has-intro .brand__seal { animation-play-state: paused; }
 }
 /* seções fora da tela: animações CSS pausadas (economia de processamento) */
 .is-off, .is-off *, .is-off *::before, .is-off *::after { animation-play-state: paused !important; }
+
+/* ===== v45 ===== */
+@media (max-width: 920px) {
+  /* ícones do WhatsApp/Instagram encostados no menu, sem buraco entre eles */
+  .header { gap: 8px; }
+  .hsoc { margin-right: 0; }
+}
+/* selo em voo: camada própria, sem brilho animado por trás (voo liso) */
+.intro__seal.is-flying::after { animation: none; opacity: 0; }
+.intro__seal.is-flying { will-change: transform; }
+/* depoimentos em vídeo no celular: 3 cards pequenos lado a lado, sem sombra; toque para assistir */
+@media (max-width: 700px) {
+  .reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; overflow: visible; margin: 0; padding: 6px 0 0; scroll-snap-type: none; }
+  .reel, .reel:nth-child(2) { width: auto; max-width: none; padding: 2px; border-radius: 18px; box-shadow: none !important; transform: none !important; animation: none !important; }
+  .reel__in { border-radius: 16px; }
+  .reel__in::after { background: linear-gradient(180deg, rgba(0, 0, 0, .2) 0, rgba(0, 0, 0, 0) 25%, rgba(0, 0, 0, 0) 45%, rgba(40, 10, 8, .88) 100%); }
+  .reel__time { left: 7px; top: 7px; font-size: 10px; padding: 3px 7px; backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(0, 0, 0, .42); }
+  .reel__play { left: 50%; top: 44%; right: auto; width: 38px; height: 38px; margin: -19px 0 0 -19px; backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(122, 38, 32, .9); box-shadow: 0 0 0 2px rgba(255, 255, 255, .7); }
+  .reel__play svg { width: 13px; height: 13px; margin-left: 2px; }
+  .reel__tag { display: none; }
+  .reel__info { left: 8px; right: 8px; bottom: 9px; }
+  .reel__name { font-size: 12.5px; line-height: 1.2; }
+}
