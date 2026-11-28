@@ -1933,3 +1933,5 @@ body { font-family: var(--text); }
   .intro__seal { width: clamp(130px, 36vw, 170px); }
   .intro__wm { width: min(78vw, 330px); }
 }
+/* abertura sem o contador de porcentagem */
+.intro__count { display: none !important; }
