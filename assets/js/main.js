@@ -663,7 +663,9 @@
   root.classList.add('anim');
 
   // Rolagem suave
-  if (typeof window.Lenis !== 'undefined') {
+  // no celular/toque a rolagem é a nativa (mais fluida, sem travar)
+  var touchDev = matchMedia('(hover: none), (pointer: coarse)').matches || innerWidth <= 920;
+  if (typeof window.Lenis !== 'undefined' && !touchDev) {
     lenis = new window.Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
     lenis.on('scroll', function (e) { ST.update(); onScroll(e.scroll); });
     gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
