@@ -861,6 +861,7 @@
       .to(brandEl, { x: tx, y: ty, scale: mobile ? 0.8 : 1, duration: 1, ease: 'expo.inOut' }, 1.35)
       .to(mobile ? [photo, pin] : photo, mobile ? { yPercent: 0, duration: 1.2, ease: 'power3.inOut' } : { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.2, ease: 'power3.inOut' }, 1.4)
       .to(photoImg, { scale: 1, yPercent: 0, duration: 1.8, ease: 'power3.out' }, 1.4)
+      .to('.hero__in2', { opacity: 1, scale: 1, duration: .6, ease: 'back.out(1.6)' }, 2.2)
       .set(photo, mobile ? { willChange: 'auto' } : { boxShadow: '0 40px 80px -30px rgba(0,0,0,.55)', willChange: 'auto' }, 2.7)
       .set(photoImg, { willChange: 'auto' }, 3.3);
 
@@ -878,11 +879,14 @@
         // calcula o destino na hora (o cabeçalho já está no lugar)
         var a = seal.getBoundingClientRect(), d = hdrSeal.getBoundingClientRect();
         gsap.set(hdrSeal, { opacity: 0 }); gsap.to('.header', { opacity: 1, duration: .4 });
-        // o grupo do selo pode estar reduzido (celular: 0.8); o deslocamento precisa ser dividido por essa escala
-        var ps = gsap.getProperty(brandEl, 'scaleX') || 1;
-        gsap.to(seal, { x: '+=' + ((d.left + d.width / 2) - (a.left + a.width / 2)) / ps, y: '+=' + ((d.top + d.height / 2) - (a.top + a.height / 2)) / ps,
+        // o selo sai da abertura e voa numa camada própria, acima de tudo (nunca passa por trás da foto
+        // nem do selo "19 anos"); posição e tamanho iguais aos de agora, então não há salto
+        document.body.appendChild(seal);
+        gsap.set(seal, { position: 'fixed', left: a.left, top: a.top, width: a.width, height: a.height, margin: 0, zIndex: 1003,
+          x: 0, y: 0, scale: 1, rotate: 0, opacity: 1, pointerEvents: 'none' });
+        gsap.to(seal, { x: (d.left + d.width / 2) - (a.left + a.width / 2), y: (d.top + d.height / 2) - (a.top + a.height / 2),
           scale: d.width / a.width, rotate: 360, duration: mobile ? .85 : 1.1, ease: mobile ? 'power2.inOut' : 'power3.inOut', force3D: true,
-          onComplete: function () { gsap.set(hdrSeal, { opacity: 1 }); gsap.to(seal, { opacity: 0, duration: .2 }); } });
+          onComplete: function () { gsap.set(hdrSeal, { opacity: 1 }); gsap.to(seal, { opacity: 0, duration: .2, onComplete: function () { seal.remove(); } }); } });
         gsap.to('.intro__ring', { opacity: 0, duration: .5 });
       }, tEnd + .1)
       .to('.intro__bg, .intro__fx', { opacity: 0, duration: 1.1, ease: 'power2.inOut' }, tEnd + .45)

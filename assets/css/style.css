@@ -2133,3 +2133,7 @@ html.has-intro .brand__seal { animation-play-state: paused; }
   .qopt__go { width: 28px; height: 28px; }
 }
 .quiz__back[disabled] { display: none; }
+/* "19 anos" aparece junto com a foto da abertura (fica por cima da camada da abertura) */
+.has-intro .hero__media { translate: none !important; }
+.has-intro .hero__media .badge { z-index: 1001; }
+.has-intro main, .has-intro main > .hero, .has-intro .hero .container { z-index: auto; }
