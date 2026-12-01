@@ -519,7 +519,7 @@
       var bg = next.getAttribute('data-bg-c');
       sec.setAttribute('data-bg', bg);
       var r = sec.getBoundingClientRect();
-      if (r.top < innerHeight * .55 && r.bottom > innerHeight * .55 && gsap) gsap.to(document.body, { backgroundColor: bg, duration: .9, ease: 'power2.out', overwrite: 'auto' });
+
       if (animate && gsap && !reduced) {
         var fig = $('.pframe', next), img = $('.pframe img', next);
         var bits = $$('.feature__copy > *, .feature__copy li, .trimesters li, .feature__note', next);
@@ -997,9 +997,7 @@
       gsap.to(body, { backgroundColor: sec.getAttribute('data-bg'), duration: 1, ease: 'power2.out', overwrite: 'auto' });
       root.classList.toggle('is-dark', sec.hasAttribute('data-dark'));
     }
-    $$('[data-bg]').forEach(function (sec) {
-      ST.create({ trigger: sec, start: 'top 55%', end: 'bottom 55%', onToggle: function (self) { if (self.isActive) setBg(sec); } });
-    });
+    // (fundo fixo bege em todo o site: sem troca de cor ao rolar)
 
     // 2) Luzes ambiente que passeiam com a rolagem
     gsap.to('.amb--1', { xPercent: 90, yPercent: 50, ease: 'none', scrollTrigger: { trigger: 'main', start: 'top top', end: 'bottom bottom', scrub: 1.5 } });

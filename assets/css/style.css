@@ -2156,3 +2156,54 @@ html.has-intro .brand__seal { animation-play-state: paused; }
   .hero__actions { flex-wrap: wrap; gap: 10px; }
   .hero__actions .btn { white-space: nowrap; padding: 13px 20px; font-size: 15px; }
 }
+
+/* ===== v49: site todo claro (bege), sem troca de cor ao rolar, menos poluição ===== */
+body { background-color: var(--cream) !important; }
+.ambient { display: none !important; }
+/* Em que momento você está? */
+.journeys__who { color: var(--muted); }
+.journeys .jcard { box-shadow: 0 1px 2px rgba(67, 21, 15, .05), 0 26px 50px -34px rgba(67, 21, 15, .4) !important; }
+/* Mito ou verdade (claro) */
+.myths { color: var(--wine-3); }
+.myths__lead { color: var(--muted); }
+.myths__score { color: var(--muted); }
+.myths__score b { color: var(--wine); }
+.myths__bar { background: rgba(138, 45, 37, .12); }
+.myth { background: #fff; box-shadow: 0 1px 2px rgba(67, 21, 15, .05), 0 26px 50px -32px rgba(67, 21, 15, .4); border: 1px solid rgba(138, 45, 37, .08); }
+.myths__grid.is-deck::before, .myths__grid.is-deck::after { background: #fff; box-shadow: 0 1px 0 1px rgba(138, 45, 37, .06); }
+.myths__grid.is-deck::before { opacity: .8; }
+.myths__grid.is-deck::after { opacity: .5; }
+.myth__btn { background: var(--cream); }
+.myths__end:not([hidden]) { background: #fff; box-shadow: 0 1px 2px rgba(67, 21, 15, .05), 0 26px 50px -32px rgba(67, 21, 15, .4); }
+.myths__msg { color: var(--wine-3); }
+.myths .btn--cream { --bg: var(--wine); --fg: var(--cream); --hover: var(--wine-2); }
+.myths .btn--line { --fg: var(--wine); --hover: var(--wine); border-color: rgba(138, 45, 37, .3); }
+.myths .btn--line:hover { color: var(--cream); }
+/* Da preocupação ao resultado (claro) */
+.pains-sec { color: var(--wine-3); }
+.pains__tab { background: #fff; border-color: rgba(138, 45, 37, .14); color: var(--wine-3); }
+.pains__tab i { background: rgba(138, 45, 37, .08); color: var(--wine); }
+.pains__tab.is-on { background: var(--wine); border-color: var(--wine); color: var(--cream); }
+.pains__tab.is-on i { background: var(--cream); color: var(--wine); }
+.pains.is-deck { background: #fff; box-shadow: 0 1px 2px rgba(67, 21, 15, .05), 0 26px 50px -34px rgba(67, 21, 15, .4); border: 1px solid rgba(138, 45, 37, .08); }
+.pains.is-deck .pain__dor { background: #F6E9E4; box-shadow: none; color: var(--wine-3); }
+.pain__dor p { color: var(--wine-3); }
+.pain__k { color: var(--coral); }
+.pain__x { background-image: linear-gradient(var(--coral), var(--coral)); }
+.pain.is-on .pain__x, html:not(.anim) .pain__x { color: rgba(67, 21, 15, .5); }
+.pain__arrow svg { stroke: var(--coral); }
+.pain__res { background: var(--cream); box-shadow: inset 0 0 0 1px rgba(138, 45, 37, .08); }
+.pains__arr { border-color: rgba(138, 45, 37, .25); color: var(--wine); }
+.pains__count { color: var(--muted); }
+.pains__count b { color: var(--wine); }
+.pains__next { background: var(--wine); color: var(--cream); }
+.pains__proof { color: var(--wine); }
+.pains__faces img { border-color: #fff; }
+/* Chamada final: um card vinho sobre o fundo bege */
+.cta { background: transparent !important; color: var(--wine-3); }
+.cta > .cta__grid { padding: clamp(36px, 5vw, 72px); border-radius: 36px; color: var(--cream);
+  background: radial-gradient(90% 120% at 70% 0%, var(--wine) 0%, var(--wine-2) 55%, var(--wine-3) 100%); box-shadow: 0 40px 80px -50px rgba(67, 21, 15, .7); }
+@media (max-width: 920px) { .cta > .cta__grid { padding: 30px 20px 26px; border-radius: 28px; } }
+/* topo: a "pílula" fica sempre clara */
+.is-dark .header::before { background: #FCF8F3; }
+.footer { background: var(--wine-3) !important; }
