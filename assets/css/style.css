@@ -2229,3 +2229,9 @@ body { background-color: var(--cream) !important; }
   .reels::-webkit-scrollbar { display: none; }
   .reel, .reel:nth-child(2), .reel:nth-child(3) { flex: none; width: calc((100vw - 40px - 18px) / 3.25); scroll-snap-align: start; }
 }
+
+/* ===== v51: foto do topo sem sombra; fundo só com as folhagens minimalistas ===== */
+.hero__frame, .intro__photo { box-shadow: none !important; }
+.ambient { display: block !important; }
+.ambient .amb, .ambient .sunpatch { display: none !important; }
+@media (max-width: 920px) { .ambient { display: none !important; } }
