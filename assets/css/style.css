@@ -2309,3 +2309,6 @@ main > .cta      { --bg: #F8F2EB; --next: #43150F; }
   main > .hero { padding-bottom: 58px !important; }
   main > .cta { padding-bottom: 60px !important; }
 }
+/* sem "Em que momento você está?": o topo passa direto para Fertilidade/Gestantes */
+main > .hero { --next: #F7E9E2; }
+main > .duo  { --bg: #F7E9E2; }
