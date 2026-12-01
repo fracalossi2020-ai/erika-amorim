@@ -2235,3 +2235,28 @@ body { background-color: var(--cream) !important; }
 .ambient { display: block !important; }
 .ambient .amb, .ambient .sunpatch { display: none !important; }
 @media (max-width: 920px) { .ambient { display: none !important; } }
+
+/* ===== v52: cada seção com uma cor da paleta + passagem em onda suave (sem linhas retas) ===== */
+/* camadas: fundo da seção (embaixo) → folhagens → conteúdo (em cima) */
+main, main > section { z-index: auto; }
+.ambient { z-index: 1; }
+main > section > .container, main > section > .ring, .footer { position: relative; z-index: 2; }
+main > section { --bg: var(--cream); --next: var(--cream); background: var(--bg) !important; }
+main > .hero     { --bg: #F8F2EB; --next: #F6E7E2; }
+main > .journeys { --bg: #F6E7E2; --next: #F2E8DC; }
+main > .duo      { --bg: #F2E8DC; --next: #FBF6F0; }
+main > .steps    { --bg: #FBF6F0; --next: #EAF0E7; }
+main > .about    { --bg: #EAF0E7; --next: #F7E4DE; }
+main > .myths    { --bg: #F7E4DE; --next: #FCF1DE; }
+main > .voices   { --bg: #FCF1DE; --next: #F8F2EB; }
+main > .testi    { --bg: #F8F2EB; --next: #F1E7DB; }
+main > .faq      { --bg: #F1E7DB; --next: #F6E7E2; }
+main > .cta      { --bg: #F6E7E2; --next: #43150F; }
+/* a onda: fica no pé da seção, pintada com a cor da próxima */
+.wave { position: absolute; left: 0; right: 0; bottom: -1px; z-index: 0; height: clamp(26px, 4.2vw, 64px); background: var(--next); pointer-events: none;
+  -webkit-mask: var(--wm) center bottom / 100% 100% no-repeat; mask: var(--wm) center bottom / 100% 100% no-repeat; }
+.wave--a { --wm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 46C220 78 470 10 760 30S1240 74 1440 34V80H0Z'/%3E%3C/svg%3E"); }
+.wave--b { --wm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 26C300 4 560 66 900 56C1130 49 1300 18 1440 30V80H0Z'/%3E%3C/svg%3E"); }
+.wave--c { --wm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 60C340 60 520 14 720 14S1100 60 1440 60V80H0Z'/%3E%3C/svg%3E"); }
+/* a seção de baixo não precisa de folga extra: a onda já faz a transição */
+.footer { margin-top: 0; }
