@@ -414,6 +414,67 @@
     } else go(0);
   })();
 
+  /* ---------- Como funciona: a linha "carrega" etapa por etapa e termina numa comemoração ---------- */
+  (function stepsFlow() {
+    var wrap = $('#flowWrap');
+    if (!wrap) return;
+    var items = $$('.flow li', wrap), track = $('.flow__track', wrap), bar = $('.flow__bar', wrap), done = $('.flow__done', wrap);
+    var vertical = false, started = false;
+    function centers() {
+      var w = wrap.getBoundingClientRect();
+      return items.map(function (li) { var r = $('.flow__ic', li).getBoundingClientRect(); return { x: r.left + r.width / 2 - w.left, y: r.top + r.height / 2 - w.top }; });
+    }
+    function place() {
+      var c = centers(); if (!c.length) return;
+      var a = c[0], z = c[c.length - 1];
+      vertical = Math.abs(z.y - a.y) > Math.abs(z.x - a.x);
+      [track, bar].forEach(function (el) {
+        if (vertical) { el.style.left = (a.x - 1.5) + 'px'; el.style.top = a.y + 'px'; el.style.width = '3px'; el.style.height = (z.y - a.y) + 'px'; }
+        else { el.style.left = a.x + 'px'; el.style.top = (a.y - 1.5) + 'px'; el.style.height = '3px'; el.style.width = (z.x - a.x) + 'px'; }
+      });
+      wrap.classList.toggle('is-vertical', vertical);
+    }
+    function fill(f) { bar.style.transform = vertical ? 'scaleY(' + f + ')' : 'scaleX(' + f + ')'; }
+    function confetti() {
+      var host = $('.flow__ic', items[items.length - 1]), r0 = wrap.getBoundingClientRect(), r = host.getBoundingClientRect();
+      var cx = r.left + r.width / 2 - r0.left, cy = r.top + r.height / 2 - r0.top;
+      var colors = ['#D93E30', '#8A2D25', '#F2C47F', '#EBC6BE', '#E8505B'], kinds = ['heart', 'leaf', 'dot', 'dot'];
+      for (var i = 0; i < 28; i++) {
+        var s = document.createElement('i'), k = kinds[i % kinds.length];
+        s.className = 'fx fx--' + k; s.style.left = cx + 'px'; s.style.top = cy + 'px'; s.style.color = colors[i % colors.length];
+        if (k !== 'heart') s.style.background = colors[i % colors.length];
+        wrap.appendChild(s);
+        var ang = Math.random() * Math.PI * 2, dist = 70 + Math.random() * 120;
+        var dx = Math.cos(ang) * dist, dy = Math.sin(ang) * dist * .7 - 40;
+        if (window.gsap) {
+          gsap.fromTo(s, { x: 0, y: 0, scale: 0, rotate: 0, opacity: 1 },
+            { x: dx, y: dy, scale: .7 + Math.random() * .7, rotate: (Math.random() - .5) * 360, duration: .9 + Math.random() * .5, ease: 'power3.out' });
+          gsap.to(s, { y: '+=' + (60 + Math.random() * 50), opacity: 0, duration: 1.1, delay: .8, ease: 'power1.in', onComplete: (function (el) { return function () { el.remove(); }; })(s) });
+        } else setTimeout((function (el) { return function () { el.remove(); }; })(s), 50);
+      }
+    }
+    function run() {
+      if (started) return; started = true;
+      place();
+      if (reduced) { items.forEach(function (li) { li.classList.add('is-lit'); }); fill(1); done.classList.add('is-on'); return; }
+      var STEP = 720;
+      items.forEach(function (li, k) {
+        var t = k * STEP;
+        setTimeout(function () { fill(items.length > 1 ? k / (items.length - 1) : 1); }, Math.max(0, t - 380));
+        setTimeout(function () { li.classList.add('is-load'); }, t);
+        setTimeout(function () { li.classList.remove('is-load'); li.classList.add('is-lit'); }, t + 420);
+      });
+      setTimeout(function () { wrap.classList.add('is-done'); confetti(); done.classList.add('is-on'); }, (items.length - 1) * STEP + 520);
+    }
+    place(); fill(0);
+    addEventListener('resize', function () { place(); if (started) fill(1); });
+    addEventListener('load', place);
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); run(); } }, { threshold: .45 });
+      io.observe(wrap);
+    } else run();
+  })();
+
   /* ---------- CTA: balão "digitando…" vira mensagem ao aparecer ---------- */
   (function () {
     var m = $('.cta__media');
