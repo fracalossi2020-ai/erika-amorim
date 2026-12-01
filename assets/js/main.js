@@ -60,6 +60,18 @@
     var s = scrolledNow ? y > 10 : y > 40;
     if (s !== scrolledNow) { scrolledNow = s; header.classList.toggle('is-scrolled', s); }
     lastY = y;
+    hdrTone();
+  }
+  // a "pílula" do cabeçalho assume a cor da seção que está passando por baixo dela
+  var toneSecs = $$('main > section'), toneCur = '';
+  function hdrTone() {
+    if (!toneSecs) return;
+    var mid = header.offsetHeight / 2, bg = '';
+    for (var i = 0; i < toneSecs.length; i++) {
+      var r = toneSecs[i].getBoundingClientRect();
+      if (r.top <= mid && r.bottom > mid) { bg = getComputedStyle(toneSecs[i]).getPropertyValue('--bg').trim(); break; }
+    }
+    if (bg && bg !== toneCur) { toneCur = bg; header.style.setProperty('--hdr', bg); }
   }
   window.addEventListener('scroll', function () { onScroll(window.scrollY); }, { passive: true });
 

@@ -2260,3 +2260,22 @@ main > .cta      { --bg: #F6E7E2; --next: #43150F; }
 .wave--c { --wm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 60C340 60 520 14 720 14S1100 60 1440 60V80H0Z'/%3E%3C/svg%3E"); }
 /* a seção de baixo não precisa de folga extra: a onda já faz a transição */
 .footer { margin-top: 0; }
+
+/* ===== v53: menos seções coloridas, tons pastel mais visíveis (sem verde) ===== */
+main > .hero     { --bg: #F8F2EB; --next: #F2D6CF; }
+main > .journeys { --bg: #F2D6CF; --next: #F8F2EB; }
+main > .duo      { --bg: #F8F2EB; --next: #F8F2EB; }
+main > .steps    { --bg: #F8F2EB; --next: #F3E1C8; }
+main > .about    { --bg: #F3E1C8; --next: #F8F2EB; }
+main > .myths    { --bg: #F8F2EB; --next: #F2D6CF; }
+main > .voices   { --bg: #F2D6CF; --next: #F8F2EB; }
+main > .testi    { --bg: #F8F2EB; --next: #F8F2EB; }
+main > .faq      { --bg: #F8F2EB; --next: #F8F2EB; }
+main > .cta      { --bg: #F8F2EB; --next: #43150F; }
+/* ondas só onde a cor muda; um pouco mais curvas para não parecer faixa reta */
+.wave { height: clamp(30px, 5vw, 76px); }
+/* cards de "Em que momento você está?": sem sombra cinza, só um contorno suave */
+.journeys .jcard { box-shadow: 0 0 0 1px rgba(138, 45, 37, .08) !important; }
+/* cabeçalho acompanha a cor da seção (um tom mais claro dela) */
+.header::before, .is-dark .header::before { background: color-mix(in srgb, var(--hdr, #F8F2EB) 62%, #fff) !important;
+  box-shadow: 0 0 0 1px rgba(138, 45, 37, .08), 0 18px 36px -26px rgba(67, 21, 15, .35) !important; transition: opacity .35s ease, background-color .5s ease !important; }
