@@ -2207,3 +2207,25 @@ body { background-color: var(--cream) !important; }
 /* topo: a "pílula" fica sempre clara */
 .is-dark .header::before { background: #FCF8F3; }
 .footer { background: var(--wine-3) !important; }
+
+/* ===== v50: 5 vídeos de depoimento ===== */
+@media (min-width: 921px) {
+  .reels { gap: 18px; align-items: center; }
+  .reel, .reel:nth-child(2) { width: clamp(170px, 15vw, 215px); z-index: 1; }
+  .reel:nth-child(1) { transform: rotate(-6deg) translateY(36px); }
+  .reel:nth-child(2) { transform: rotate(-3deg) translateY(12px); }
+  .reel:nth-child(3) { width: clamp(190px, 17vw, 245px); transform: none; z-index: 2; }
+  .reel:nth-child(4) { transform: rotate(3deg) translateY(12px); }
+  .reel:nth-child(5) { transform: rotate(6deg) translateY(36px); }
+  .reel__name { font-size: 18px; }
+  .reel__tag { font-size: 10.5px; }
+}
+@media (max-width: 920px) and (min-width: 701px) {
+  .reel, .reel:nth-child(2) { width: 30vw; max-width: 240px; }
+}
+@media (max-width: 700px) {
+  /* celular: fileira que desliza; 3 aparecem e o 4º espia, mostrando que tem mais */
+  .reels { display: flex; grid-template-columns: none; gap: 9px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 6px 20px 4px; scrollbar-width: none; }
+  .reels::-webkit-scrollbar { display: none; }
+  .reel, .reel:nth-child(2), .reel:nth-child(3) { flex: none; width: calc((100vw - 40px - 18px) / 3.25); scroll-snap-align: start; }
+}
