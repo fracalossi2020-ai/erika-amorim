@@ -881,7 +881,7 @@
 
     // 4) saída (como uma cortina que se dissolve): o fundo some devagar, o selo voa até o
     //    logo do topo e a foto, que já está no lugar, fica; o resto do hero entra junto
-    var tEnd = 2.75;
+    var tEnd = 2.45;
     var seal = $('.intro__seal', intro), hdrSeal = $('.brand__seal');
     var EASE = 'power4.inOut';
     tl.to('.intro__iw, .intro__wm, .intro__tag', { opacity: 0, y: -12, duration: .5, ease: 'power2.in', stagger: .05 }, tEnd)
@@ -893,6 +893,10 @@
         gsap.set(hdrSeal, { opacity: 0 }); gsap.to('.header', { opacity: 1, duration: .4 });
         // o selo sai da abertura e voa numa camada própria, acima de tudo (nunca passa por trás da foto
         // nem do selo "19 anos"); posição e tamanho iguais aos de agora, então não há salto
+        // guarda o lugar do selo no grupo, para o nome não "subir" e ficar embaixo dele
+        var ph = document.createElement('div');
+        ph.style.cssText = 'flex:none;width:' + seal.offsetWidth + 'px;height:' + seal.offsetHeight + 'px';
+        seal.parentNode.insertBefore(ph, seal);
         document.body.appendChild(seal);
         gsap.set(seal, { position: 'fixed', left: a.left, top: a.top, width: a.width, height: a.height, margin: 0, zIndex: 1003,
           x: 0, y: 0, scale: 1, rotate: 0, opacity: 1, pointerEvents: 'none' });

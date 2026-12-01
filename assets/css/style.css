@@ -2287,3 +2287,25 @@ main > .cta      { --bg: #F8F2EB; --next: #43150F; }
   .ambient .foliage--a { top: -2vh; right: -46vw; width: 115vw; opacity: .11; }
   .ambient .foliage--b { bottom: -8vh; left: -48vw; width: 100vw; opacity: .09; }
 }
+
+/* ===== v55: tons em degradê de uma seção para a outra (vizinhas parecidas) + folga antes da onda ===== */
+main > .hero     { --bg: #F8F2EB; --next: #F7E9E2; }
+main > .journeys { --bg: #F7E9E2; --next: #F4DFD7; }
+main > .duo      { --bg: #F4DFD7; --next: #F5E4D9; }
+main > .steps    { --bg: #F5E4D9; --next: #F4E5D2; }
+main > .about    { --bg: #F4E5D2; --next: #F2E1C9; }
+main > .myths    { --bg: #F2E1C9; --next: #F6E9D7; }
+main > .voices   { --bg: #F6E9D7; --next: #F8EEE4; }
+main > .testi    { --bg: #F8EEE4; --next: #F7E9E2; }
+main > .faq      { --bg: #F7E9E2; --next: #F8F2EB; }
+main > .cta      { --bg: #F8F2EB; --next: #43150F; }
+/* o conteúdo nunca encosta na onda */
+@media (min-width: 921px) {
+  main > section:not(.cta):not(.hero) { padding-bottom: 132px !important; }
+  main > .hero { padding-bottom: 92px !important; }
+}
+@media (max-width: 920px) {
+  main > section:not(.cta):not(.hero) { padding-bottom: 72px !important; }
+  main > .hero { padding-bottom: 58px !important; }
+  main > .cta { padding-bottom: 60px !important; }
+}
