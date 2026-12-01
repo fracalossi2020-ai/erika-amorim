@@ -2380,3 +2380,50 @@ main > .duo  { --bg: #F7E9E2; }
   main > .hero { padding-bottom: 70px !important; }
   main > .cta { padding-bottom: 72px !important; }
 }
+
+/* ===== v57: "Como funciona" refinado — ícones na trilha, etapas em cards, final com a marca ===== */
+.flow-wrap .flow { gap: 18px; align-items: stretch; }
+.flow-wrap .flow li { position: relative; z-index: 1; isolation: isolate; padding: 0 20px 26px; text-align: center; }
+/* card de cada etapa (começa logo abaixo do ícone, que fica na trilha) */
+.flow-wrap .flow li::before { content: ""; position: absolute; z-index: -2; left: 0; right: 0; top: 78px; bottom: 0; border-radius: 24px;
+  background: rgba(255, 255, 255, .5); box-shadow: 0 0 0 1px rgba(138, 45, 37, .07); transition: background .6s, box-shadow .6s; }
+.flow-wrap .flow li.is-lit::before { background: #fff; box-shadow: 0 0 0 1px rgba(217, 62, 48, .16), 0 26px 46px -32px rgba(67, 21, 15, .5); }
+.flow-wrap .flow__ic { width: 62px; height: 62px; margin: 0 auto 38px; border-radius: 50%; background: #fff !important; background-image: none !important;
+  border: 1px solid rgba(138, 45, 37, .14); box-shadow: 0 10px 22px -14px rgba(67, 21, 15, .45), 0 0 0 6px rgba(255, 255, 255, .55) !important; }
+.flow-wrap .flow li.is-lit .flow__ic { background: var(--wine) !important; box-shadow: 0 12px 26px -12px rgba(138, 45, 37, .7), 0 0 0 6px rgba(217, 62, 48, .12) !important; }
+.flow-wrap .flow__ic::after { border-radius: 50%; }
+/* número grande em marca-d'água no canto do card */
+.flow-wrap .flow__n { position: absolute; z-index: -1; right: 16px; bottom: 4px; margin: 0; font: 400 64px/1 var(--serif); letter-spacing: -.02em; color: rgba(138, 45, 37, .06); transition: color .6s; }
+.flow-wrap .flow li.is-lit .flow__n { color: rgba(217, 62, 48, .15); }
+.flow-wrap .flow b { font-size: 21px; margin: 2px 0 6px; }
+.flow-wrap .flow small { font-size: 15px; }
+/* final: card da marca com selo, "Prontinho!" e botão */
+.flow__done { gap: 16px; margin-top: 34px; padding: 12px 12px 12px 14px; border-radius: 999px; border: 1.5px solid transparent;
+  background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, #F2B7AA, #F2C47F 50%, #EBC6BE) border-box;
+  box-shadow: 0 28px 54px -34px rgba(67, 21, 15, .5); }
+.flow__done-av { position: relative; flex: none; width: 54px; height: 54px; }
+.flow__done-av img { width: 100%; height: 100%; border-radius: 50%; }
+.flow__done-av i { position: absolute; right: -3px; bottom: -3px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; background: linear-gradient(145deg, #4C8E5E, #2F6440); }
+.flow__done-av svg { width: 12px; height: 12px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.flow__done-tx .hand { display: block; font-size: 22px; line-height: 1; color: var(--coral); margin-bottom: 2px; }
+.flow__done-tx b { display: block; font-family: var(--serif); font-weight: 400; font-size: 19px; line-height: 1.2; color: var(--wine-3); }
+.flow__done-btn { display: inline-flex; align-items: center; gap: 9px; flex: none; padding: 13px 20px; border-radius: 999px; background: var(--wine); color: var(--cream);
+  font: 700 14.5px/1 var(--sans); white-space: nowrap; text-decoration: none; box-shadow: 0 14px 26px -14px rgba(138, 45, 37, .8); transition: transform .3s var(--ease), background .3s; }
+.flow__done-btn:hover { transform: translateY(-2px); background: var(--wine-2); }
+.flow__done-btn svg { width: 18px; height: 18px; fill: currentColor; }
+.flow__done-ic, .flow__done-tx a { display: none; }
+/* celular: linha do tempo vertical, ícone na trilha à esquerda e o card ao lado */
+@media (max-width: 600px) {
+  .flow-wrap .flow { row-gap: 12px; }
+  .flow-wrap .flow li { display: grid; grid-template-columns: 56px 1fr; column-gap: 14px; align-items: center; text-align: left; padding: 16px 16px 16px 0; }
+  .flow-wrap .flow li::before { left: 70px; top: 0; }
+  .flow-wrap .flow__ic { grid-row: 1 / span 2; margin: 0; width: 56px; height: 56px; }
+  .flow-wrap .flow b, .flow-wrap .flow small { padding-left: 16px; }
+  .flow-wrap .flow b { font-size: 18px; margin: 0 0 3px; }
+  .flow-wrap .flow small { font-size: 14px; }
+  .flow-wrap .flow__n { font-size: 46px; right: 12px; bottom: 2px; }
+  .flow__done { flex-wrap: wrap; border-radius: 24px; padding: 14px; justify-content: flex-start; }
+  .flow__done-tx { flex: 1; min-width: 0; }
+  .flow__done-tx b { font-size: 17px; }
+  .flow__done-btn { width: 100%; justify-content: center; }
+}
