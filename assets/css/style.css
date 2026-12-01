@@ -2279,3 +2279,11 @@ main > .cta      { --bg: #F8F2EB; --next: #43150F; }
 /* cabeçalho acompanha a cor da seção (um tom mais claro dela) */
 .header::before, .is-dark .header::before { background: color-mix(in srgb, var(--hdr, #F8F2EB) 62%, #fff) !important;
   box-shadow: 0 0 0 1px rgba(138, 45, 37, .08), 0 18px 36px -26px rgba(67, 21, 15, .35) !important; transition: opacity .35s ease, background-color .5s ease !important; }
+
+/* ===== v54: folhagens também no celular (paradas e leves: sem animação) ===== */
+@media (max-width: 920px) {
+  .ambient { display: block !important; }
+  .ambient .foliage { display: block !important; animation: none !important; will-change: auto; filter: blur(4px); }
+  .ambient .foliage--a { top: -2vh; right: -46vw; width: 115vw; opacity: .11; }
+  .ambient .foliage--b { bottom: -8vh; left: -48vw; width: 100vw; opacity: .09; }
+}
