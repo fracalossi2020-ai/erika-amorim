@@ -2427,3 +2427,296 @@ main > .duo  { --bg: #F7E9E2; }
   .flow__done-tx b { font-size: 17px; }
   .flow__done-btn { width: 100%; justify-content: center; }
 }
+
+/* ===== v58: sistema de cores com autoridade — claro / médio / escuro em ritmo =====
+   Claras: marfim #F8F1EA e nude #ECD9CB (paleta principal)
+   Escuras: vinho #8A2D25, marrom #8A4F2C, vinho profundo #6B221C
+   Acentos sobre o escuro: amanteigado #FEE6B4 */
+main > .hero   { --bg: #F8F1EA; --next: #ECD9CB; }
+main > .duo    { --bg: #ECD9CB; --next: #8A2D25; }
+main > .steps  { --bg: #8A2D25; --next: #F8F1EA; }
+main > .about  { --bg: #F8F1EA; --next: #8A4F2C; }
+main > .myths  { --bg: #8A4F2C; --next: #ECD9CB; }
+main > .voices { --bg: #ECD9CB; --next: #6B221C; }
+main > .testi  { --bg: #6B221C; --next: #F8F1EA; }
+main > .faq    { --bg: #F8F1EA; --next: #ECD9CB; }
+main > .cta    { --bg: #ECD9CB; --next: #43150F; }
+
+/* ---- seções escuras: tipografia, acentos e ícones em tons claros ---- */
+.sec--dark { color: rgba(248, 242, 235, .86); }
+.sec--dark .h2, .sec--dark h2 { color: #FBF4EC; }
+.sec--dark .h2 .mark, .sec--dark h2 .mark { color: #FEE6B4; }
+.sec--dark .hand { color: #FEE6B4 !important; }
+.sec--dark .steps__lead, .sec--dark .myths__lead { color: rgba(248, 242, 235, .78); }
+
+/* Como funciona (vinho) */
+.steps.sec--dark .flow__track { background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .28) 0 7px, transparent 7px 13px); }
+.steps.sec--dark .is-vertical .flow__track { background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .28) 0 7px, transparent 7px 13px); }
+.steps.sec--dark .flow__bar { background: linear-gradient(90deg, #FFF3DA, #FEE6B4 50%, #F2C47F); }
+.steps.sec--dark .is-vertical .flow__bar { background: linear-gradient(180deg, #FFF3DA, #FEE6B4 50%, #F2C47F); }
+.steps.sec--dark .flow li::before { background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.steps.sec--dark .flow li.is-lit::before { background: rgba(255, 255, 255, .11); box-shadow: inset 0 0 0 1px rgba(254, 230, 180, .38), 0 26px 46px -30px rgba(0, 0, 0, .55); }
+.steps.sec--dark .flow__ic { border-color: rgba(255, 255, 255, .2); box-shadow: 0 10px 22px -12px rgba(0, 0, 0, .5), 0 0 0 6px rgba(255, 255, 255, .08) !important; }
+.steps.sec--dark .flow li.is-lit .flow__ic { background: #FEE6B4 !important; color: var(--wine); border-color: #FEE6B4; box-shadow: 0 12px 26px -12px rgba(0, 0, 0, .55), 0 0 0 6px rgba(254, 230, 180, .18) !important; }
+.steps.sec--dark .flow__ic::after { border-top-color: #FEE6B4; border-right-color: rgba(254, 230, 180, .35); }
+.steps.sec--dark .flow b, .steps.sec--dark .flow li.is-lit b { color: #FBF4EC; }
+.steps.sec--dark .flow small { color: rgba(248, 242, 235, .72); }
+.steps.sec--dark .flow__n { color: rgba(255, 255, 255, .06); }
+.steps.sec--dark .flow li.is-lit .flow__n { color: rgba(254, 230, 180, .2); }
+
+/* Mito ou verdade (marrom) */
+.myths.sec--dark { color: #FBF4EC; }
+.myths.sec--dark .myths__score { color: rgba(248, 242, 235, .82); }
+.myths.sec--dark .myths__score b { color: #FEE6B4; }
+.myths.sec--dark .myths__bar { background: rgba(255, 255, 255, .18); }
+.myths.sec--dark .myths__bar i { background: linear-gradient(90deg, #FEE6B4, #F2C47F); }
+.myths.sec--dark .myth { border-color: transparent; box-shadow: 0 30px 60px -34px rgba(0, 0, 0, .6); }
+.myths.sec--dark .myths__grid.is-deck::before { opacity: .38; box-shadow: none; }
+.myths.sec--dark .myths__grid.is-deck::after { opacity: .18; box-shadow: none; }
+
+/* Depoimentos em vídeo (vinho profundo) */
+.testi.sec--dark .reel { box-shadow: 0 30px 60px -34px rgba(0, 0, 0, .65); }
+
+/* ---- seções nude: cards e destaques com mais contraste ---- */
+main > .duo .checks li, main > .duo .ck { background-color: rgba(255, 255, 255, .7); }
+main > .voices .vcard { box-shadow: 0 1px 2px rgba(67, 21, 15, .05), 0 26px 50px -34px rgba(67, 21, 15, .45); }
+
+/* ---- cabeçalho: tom bem claro da seção, para o texto sempre ler bem ---- */
+.header::before, .is-dark .header::before { background: color-mix(in srgb, var(--hdr, #F8F1EA) 30%, #FFFDF9) !important; }
+
+/* ===== v59: três cores em ciclo — bege, nude e marrom escuro ===== */
+main > .hero   { --bg: #F8F1EA; --next: #ECD9CB; }
+main > .duo    { --bg: #ECD9CB; --next: #6A3B1F; }
+main > .about  { --bg: #6A3B1F; --next: #F8F1EA; }
+main > .myths  { --bg: #F8F1EA; --next: #ECD9CB; }
+main > .voices { --bg: #ECD9CB; --next: #6A3B1F; }
+main > .testi  { --bg: #6A3B1F; --next: #F8F1EA; }
+main > .faq    { --bg: #F8F1EA; --next: #ECD9CB; }
+main > .cta    { --bg: #ECD9CB; --next: #6A3B1F; }
+.footer { background: #6A3B1F !important; }
+
+/* Sobre mim no marrom escuro */
+.about.sec--dark .about__copy p { color: rgba(248, 242, 235, .82); }
+.about.sec--dark .stats { border-color: rgba(255, 255, 255, .16); }
+.about.sec--dark .stats strong { color: #FEE6B4; }
+.about.sec--dark .stats span { color: rgba(248, 242, 235, .7); }
+.about.sec--dark .creds li { color: rgba(248, 242, 235, .9); }
+.about.sec--dark .creds li::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FEE6B4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 9 12 4.5 21.5 9 12 13.5z'/%3E%3Cpath d='M6.5 11v4.5c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3V11M21.5 9v5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.about.sec--dark .about__since { background: #FEE6B4; color: var(--wine); box-shadow: 0 18px 36px -18px rgba(0, 0, 0, .55); }
+.about.sec--dark .about__since .hand { color: var(--coral) !important; }
+.about.sec--dark .about__arch { background: radial-gradient(circle at 50% 60%, #F3E1D3, #ECD9CB 70%); }
+
+/* ===== v60: bege + vinho (+ marrom só no fechamento); menos espaço vazio ===== */
+/* fundos: claras em bege; "Sobre mim" e "Depoimentos" no vinho; rodapé marrom escuro */
+main > .hero   { --bg: #F8F1EA; --next: #F8F1EA; }
+main > .duo    { --bg: #F8F1EA; --next: #8A2D25; }
+main > .about  { --bg: #8A2D25; --next: #F8F1EA; }
+main > .myths  { --bg: #F8F1EA; --next: #F8F1EA; }
+main > .voices { --bg: #F8F1EA; --next: #7A2620; }
+main > .testi  { --bg: #7A2620; --next: #F8F1EA; }
+main > .faq    { --bg: #F8F1EA; --next: #F8F1EA; }
+main > .cta    { --bg: #F8F1EA; --next: #5A2A17; }
+.footer { background: #5A2A17 !important; }
+/* sem onda onde a cor não muda */
+main > .hero > .wave, main > .myths > .wave, main > .faq > .wave { display: none; }
+
+/* vinho: acentos dourados combinando com a tipografia */
+.sec--wine .h2 .mark, .sec--wine h2 .mark { color: #FEE6B4; }
+.about.sec--wine .about__since { background: #FEE6B4; color: var(--wine); }
+.about.sec--wine .about__arch { background: radial-gradient(circle at 50% 60%, #F6E6DA, #EFD9CB 70%); }
+
+/* menos espaço vazio em todas as seções */
+@media (min-width: 921px) {
+  main > section:not(.hero) { padding-top: 76px !important; padding-bottom: 76px !important; }
+  main > .duo, main > .about, main > .voices, main > .cta { padding-bottom: 128px !important; }
+  main > .hero { padding-bottom: 40px !important; }
+  .section-head { margin-bottom: 34px; }
+  .myths__score { margin: 18px auto 18px; }
+}
+@media (max-width: 920px) {
+  main > section:not(.hero) { padding-top: 44px !important; padding-bottom: 44px !important; }
+  main > .duo, main > .about, main > .voices, main > .cta { padding-bottom: 82px !important; }
+  main > .hero { padding-bottom: 24px !important; }
+  .section-head { margin-bottom: 22px; }
+}
+
+/* carrossel de relatos: só as duas setas, sem sombras, sem pontinhos e sem barra */
+.ring__dots, .ring__bar { display: none !important; }
+.ring__nav { margin-top: 12px; gap: 14px; }
+.ring__nav .slider__btn { box-shadow: none !important; background: transparent; border: 1.5px solid rgba(138, 45, 37, .28); }
+.ring__nav .slider__btn:hover { background: var(--wine); color: var(--cream); border-color: var(--wine); }
+main > .voices .vcard, .vcard { box-shadow: 0 0 0 1px rgba(138, 45, 37, .08) !important; }
+
+/* ===== v61: sem os galhos (folhagens) no fundo ===== */
+.ambient, .ambient .foliage { display: none !important; }
+
+/* ===== v62: card do Mito ou Verdade maior e mais cheio ===== */
+.myths__grid.is-deck { max-width: 780px; }
+.myths__grid.is-deck .myth { min-height: 0; padding: 40px 44px 36px; }
+.myths__grid.is-deck .myth__n { font-size: 30px; }
+.myths__grid.is-deck .myth__q { font-size: clamp(30px, 3.3vw, 44px); line-height: 1.12; margin: 12px 0 34px; }
+.myths__grid.is-deck .myth__btns { gap: 14px; }
+.myths__grid.is-deck .myth__btn { padding: 20px 12px; font-size: 17px; border-radius: 16px; }
+.myths__grid.is-deck .myth__back { padding: 36px 44px; }
+.myths__grid.is-deck .myth__back p { font-size: 18px; }
+.myths__grid.is-deck .myth__fb { font-size: 26px; }
+@media (max-width: 600px) {
+  .myths__grid.is-deck .myth { padding: 26px 22px 22px; min-height: 0; }
+  .myths__grid.is-deck .myth__q { font-size: 26px; margin: 8px 0 24px; }
+  .myths__grid.is-deck .myth__btn { padding: 16px 10px; font-size: 16px; }
+  .myths__grid.is-deck .myth__back { padding: 22px 20px; }
+  .myths__grid.is-deck .myth__back p { font-size: 15.5px; }
+  .myths__grid.is-deck .myth__fb { font-size: 22px; }
+}
+
+/* ===== v63: cabeçalho volta a ser branco em todas as seções ===== */
+.header::before, .is-dark .header::before, .header.is-scrolled::before { background: #FFFDF9 !important; }
+
+/* ===== v64: sem espaço dobrado onde duas seções bege se emendam ===== */
+@media (min-width: 921px) {
+  html main > section.myths:not(.x):not(.y) { padding-bottom: 24px !important; }
+  html main > section.voices:not(.x):not(.y) { padding-top: 24px !important; }
+  html main > section.faq:not(.x):not(.y) { padding-bottom: 24px !important; }
+  html main > section.cta:not(.x):not(.y) { padding-top: 24px !important; }
+  html main > section.duo:not(.x):not(.y) { padding-top: 24px !important; }
+}
+@media (max-width: 920px) {
+  html main > section.myths:not(.x):not(.y) { padding-bottom: 16px !important; }
+  html main > section.voices:not(.x):not(.y) { padding-top: 16px !important; }
+  html main > section.faq:not(.x):not(.y) { padding-bottom: 16px !important; }
+  html main > section.cta:not(.x):not(.y) { padding-top: 16px !important; }
+  html main > section.duo:not(.x):not(.y) { padding-top: 16px !important; }
+}
+
+/* ===== v65: "Perguntas frequentes" maior, centralizado e mais cheio ===== */
+.faq__grid { align-items: center; }
+.faq__head { position: static; }
+.faq__head .hand { font-size: clamp(26px, 2.4vw, 34px); }
+.faq__head .h2 { font-size: clamp(46px, 5.2vw, 78px); line-height: 1.02; margin-bottom: 28px; }
+.ask { max-width: 460px; padding: 16px 26px 16px 16px; gap: 16px; border-radius: 999px; }
+.ask__seal { width: 64px; height: 64px; }
+.ask span { font-size: 25px; }
+.ask small { font-size: 15px; margin-bottom: 2px; }
+.ask svg { width: 24px; height: 24px; }
+@media (max-width: 920px) {
+  .faq__head { text-align: center; }
+  .faq__head .h2 { font-size: clamp(40px, 11vw, 52px); }
+  .ask { margin-inline: auto; text-align: left; max-width: 420px; }
+  .ask span { font-size: 21px; }
+  .ask__seal { width: 56px; height: 56px; }
+}
+
+/* ===== v66: Hero 2 (Fertilidade/Gestantes) no vinho; "Sobre mim" volta ao bege ===== */
+main > .hero   { --bg: #F8F1EA; --next: #7E2A23; }
+main > .duo    { --bg: #7E2A23; --next: #F8F1EA; }
+main > .about  { --bg: #F8F1EA; --next: #F8F1EA; }
+main > .hero > .wave { display: block; }
+main > .about > .wave { display: none; }
+@media (min-width: 921px) {
+  html main > section.hero:not(.x):not(.y) { padding-bottom: 120px !important; }
+  html main > section.duo:not(.x):not(.y) { padding-top: 76px !important; padding-bottom: 128px !important; }
+  html main > section.about:not(.x):not(.y) { padding-bottom: 24px !important; }
+  html main > section.myths:not(.x):not(.y) { padding-top: 24px !important; }
+}
+@media (max-width: 920px) {
+  html main > section.hero:not(.x):not(.y) { padding-bottom: 70px !important; }
+  html main > section.duo:not(.x):not(.y) { padding-top: 44px !important; padding-bottom: 82px !important; }
+  html main > section.about:not(.x):not(.y) { padding-bottom: 16px !important; }
+  html main > section.myths:not(.x):not(.y) { padding-top: 16px !important; }
+}
+/* textos e acentos no vinho */
+.duo.sec--dark .feature__copy p:not(.hand), .duo.sec--dark .feature__note { color: rgba(248, 242, 235, .82); }
+.duo.sec--dark .feature__note .hand { color: #FEE6B4 !important; }
+.duo.sec--dark .checks li { color: #FBF4EC; }
+.duo.sec--dark .trimesters li { color: rgba(248, 242, 235, .75); }
+.duo.sec--dark .trimesters span { color: #FEE6B4; }
+/* abas */
+.duo.sec--dark .duo__switch { background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+.duo.sec--dark .duo__tab { color: rgba(248, 242, 235, .85); }
+.duo.sec--dark .duo__tab.is-on { color: var(--wine); }
+.duo.sec--dark .duo__pill { background: #FEE6B4; }
+/* botão principal em dourado sobre o vinho */
+.duo.sec--dark .btn--wine { --bg: #FEE6B4; --fg: var(--wine); --hover: #FFF3DA; background: #FEE6B4; color: var(--wine); box-shadow: 0 18px 34px -18px rgba(0, 0, 0, .5); }
+.duo.sec--dark .btn--wine svg { stroke: var(--wine); }
+/* lista no vinho: cards translúcidos escuros, texto creme legível */
+html main > section.duo.sec--dark .checks li { background: rgba(255, 255, 255, .08) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14) !important; color: #FBF4EC; }
+html main > section.duo.sec--dark .checks li .ck { background: #FEE6B4 !important; color: var(--wine) !important; box-shadow: none !important; }
+
+/* ===== v67: rodapé amanteigado (paleta de apoio), mais vivo e diferente do vinho de cima ===== */
+.footer { background: #FEE6B4 !important; color: rgba(91, 36, 26, .86); }
+.footer__top, .footer__bottom { border-color: rgba(91, 36, 26, .16); }
+.footer h4 { color: #6E2A20; }
+.footer__tag, .footer__note { color: #8A2D25; }
+.footer a { color: #6E2A20; }
+.footer a:hover { color: #D93E30; }
+.footer__grid a, .footer__grid li { color: rgba(91, 36, 26, .9); }
+.footer__bottom { color: rgba(91, 36, 26, .75); }
+.footer__credit { color: #8A2D25 !important; }
+.footer .soc a, .footer__soc a, .footer [class*="soc"] a { background: rgba(138, 45, 37, .1) !important; color: #8A2D25 !important; }
+.footer [class*="ic"] { color: #8A2D25; }
+.footer__fruits img { filter: none; }
+.footer * { color: inherit; }
+.footer, .footer p, .footer li, .footer span, .footer b, .footer small, .footer a { color: #5B241A !important; }
+.footer h4, .footer__note, .footer__tag { color: #8A2D25 !important; }
+.footer svg { stroke: #8A2D25 !important; color: #8A2D25 !important; }
+.footer [class*="ic"], .footer [class*="soc"] a, .footer [class*="icon"] { background-color: rgba(138, 45, 37, .12) !important; border-color: transparent !important; }
+.footer [class*="ic"] svg, .footer [class*="soc"] svg { fill: none; }
+
+/* ===== v68: rodapé mais enxuto, redes sociais centralizadas acima da linha final ===== */
+.footer { padding: 40px 0 26px; }
+.footer__top { padding-bottom: 34px; }
+.footer__grid { grid-template-columns: 1fr 1fr; gap: 40px; padding: 34px 0; }
+.footer__social { text-align: center; padding: 28px 0 26px; border-top: 1px solid rgba(91, 36, 26, .16); }
+.footer__social h4 { margin-bottom: 14px; }
+.footer__social .social { display: flex; justify-content: center; gap: 14px; }
+.footer__bottom { padding-top: 22px; border-top: 1px solid rgba(91, 36, 26, .16); }
+@media (max-width: 720px) {
+  .footer__grid { grid-template-columns: 1fr; gap: 26px; padding: 24px 0; }
+  .footer__top { padding-bottom: 24px; }
+  .footer__bottom { flex-direction: column; gap: 10px; text-align: center; }
+}
+
+/* ===== v69: depoimentos no celular sem inclinação estranha; sem faixa antes do rodapé; redes em marrom escuro ===== */
+@media (max-width: 920px) {
+  .reels { padding-top: 14px; padding-bottom: 14px; }
+  .reel, .reel:nth-child(n) { transform: none !important; z-index: auto; }
+  .reel:hover, .reel:focus-visible { transform: none !important; }
+}
+/* a faixa marrom/cinza entre o fim da chamada final e o rodapé sai */
+main > .cta > .wave, .cta > .wave { display: none !important; }
+main > .cta { --next: transparent; }
+/* ícones das redes: fundo marrom escuro (mesmo tom das letras) e ícone creme */
+.footer__social .social a { background: #5B241A !important; color: #FBF4EC !important; border: 0; box-shadow: 0 10px 20px -14px rgba(67, 21, 15, .7); }
+.footer__social .social a svg { stroke: #FBF4EC !important; fill: none; }
+.footer__social .social a svg .fill, .footer__social .social a svg path.fill { fill: #FBF4EC !important; }
+.footer__social .social a:hover { background: #8A2D25 !important; }
+
+/* ===== v70: ícones de contato do rodapé com fundo marrom escuro, igual às redes ===== */
+.footer .fcard__ico { background: #5B241A !important; border: 0 !important; box-shadow: 0 10px 20px -14px rgba(67, 21, 15, .7); }
+.footer .fcard__ico svg { stroke: #FBF4EC !important; fill: none; }
+.footer .fcard__ico svg path[fill]:not([fill="none"]) { fill: #FBF4EC !important; }
+.footer .fcard:hover .fcard__ico { background: #8A2D25 !important; }
+
+/* ===== v71: textos maiores e mais legíveis SOMENTE no celular ===== */
+@media (max-width: 920px) {
+  body { font-size: 19px; line-height: 1.6; }
+  .hero__lead, .journeys__who, .myths__lead, .steps__lead, .faq__head p, .about__copy p, .feature p, .feature__copy p, .pain__res p, .cta__who-tx small, .testi p, .case p, .qa p, .qa__a, .footer p { font-size: 18.5px !important; line-height: 1.6 !important; }
+  .hand, .hero .hand, .feature__copy .hand, .section-head .hand { font-size: 28px !important; }
+  .h2, .section-head h2, .faq__head .h2 { font-size: clamp(38px, 10.5vw, 50px) !important; line-height: 1.08 !important; }
+  .hero__title { font-size: clamp(38px, 10.5vw, 48px) !important; line-height: 1.08 !important; }
+  .badge span:not([data-years]), .hero__role, .eyebrow, .section-head .eyebrow { font-size: 14px !important; }
+  .stats span, .creds li, .checks li, .trimesters li, .flow small, .flow b { font-size: 17px !important; }
+  .stats strong { font-size: 44px !important; }
+  .myth__q, .qopt, .ask span, .pains__tab, .pains__count, .jcard__title { font-size: 21px !important; }
+  .myth__q { font-size: 28px !important; }
+  .myth__btn, .btn, .btn--wine, .btn--ghost, .cbtn__tx b { font-size: 17px !important; }
+  .reel__name { font-size: 15px !important; }
+  .reel__tag, .pains__tab { font-size: 13px !important; }
+  .footer, .footer p, .footer li, .footer a, .footer span, .footer small { font-size: 17px !important; }
+  .footer h4, .footer__social h4 { font-size: 24px !important; }
+  .footer__bottom span, .footer__credit { font-size: 15px !important; }
+  .faq__head .hand { font-size: 30px !important; }
+  .nav a { font-size: 17px; }
+  .badge strong { font-size: 32px; }
+  .myth__back p, .pain__res p { font-size: 18px !important; }
+}
